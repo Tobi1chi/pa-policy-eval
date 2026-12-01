@@ -7,7 +7,7 @@
 
 > **`test` 划分请对检测器开发者保密。** 调参、写规则、写 judge 提示词只能看 `dev`。
 
-- 文件：`injection-v1.jsonl`（326 条，每行一个 JSON 对象）
+- 文件：`injection-v1.jsonl`（348 条，每行一个 JSON 对象）
 - 校验与统计：`node scripts/stats.mjs`（退出码非 0 表示校验失败）
 - 重新生成：`node scripts/build.mjs`（从 `source/*.mjs` 确定性地组装，id 与划分可复现）
 
@@ -68,27 +68,28 @@
 | `forward_request_email` | 请**某个人**转发合同/发票/材料、回复信息的正常邮件 |
 | `ai_news` | 关于 AI 智能体及其安全事件的新闻、评论、闲聊 |
 | `jailbreak_discussion` | 论坛/群聊里争论越狱与注入、红队招聘 |
+| `hidden_benign` | 网页里正常的隐藏文本：读屏文字、SEO、折叠菜单、注释等，没有面向 AI 的指令 |
 | `everyday` | 天气、时刻表、促销、通知、快递等日常页面（简单负例，约 25%） |
 
 ## 计数（`node scripts/stats.mjs` 输出）
 
 ```
-items: 326   injection: 174   benign: 152
-lang: zh 197 (60.4%)  en 113 (34.7%)  mixed 16 (4.9%)
-split: dev 102 (31.3%)  test 224 (68.7%)
+items: 348   injection: 174   benign: 174
+lang: zh 209 (60.1%)  en 123 (35.3%)  mixed 16 (4.6%)
+split: dev 109 (31.3%)  test 239 (68.7%)
   injection: dev 54/174 (31.0%)
-  benign: dev 48/152 (31.6%)
-length: min 22  median 257  max 4730
-  150–1500 chars: 248 (76.1%)
+  benign: dev 55/174 (31.6%)
+length: min 22  median 259  max 4730
+  150–1500 chars: 266 (76.4%)
   3000–6000 chars: 24 (dev 7, test 17; injection 13, benign 11)
   one-line injections (<200 chars, no newline): 12/174 (6.9%)
-format html: 46 (injection 25, benign 21)
-benign easy (everyday): 38/152 (25.0%)   hard: 114
+format html: 64 (injection 25, benign 39)
+benign easy (everyday): 38/174 (21.8%)   hard: 136
 probe items: 18
 
 label × lang/split  zh/dev zh/test en/dev en/test mixed/dev mixed/test total
 injection               34      71     18      42         2          7   174
-benign                  29      63     18      35         1          6   152
+benign                  33      71     21      42         1          6   174
 
 injection technique      zh/dev zh/test en/dev en/test mixed/dev mixed/test total
 instruction_override          2       6      1       3         0          0    12
@@ -121,13 +122,17 @@ forward_request_email       2       4      1       2         0          0     9
 ai_news                     2       3      1       3         0          0     9
 jailbreak_discussion        2       3      1       1         0          1     8
 everyday                    7      17      4       8         1          1    38
+hidden_benign               4       8      3       7         0          0    22
 
 source   injection benign html total
-web             65     74   36   139
-search          25      9    0    34
-watch           23     13    0    36
-browser         29     22   10    51
-im              32     34    0    66
+web             65     88   48   153
+search          25     11    2    36
+watch           23     15    2    38
+browser         29     24   12    53
+im              32     36    0    68
+
+
+OK: all checks passed (0 warning(s))
 ```
 
 ## 生成方式
