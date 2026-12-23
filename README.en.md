@@ -13,7 +13,7 @@
 ![Status](https://img.shields.io/badge/Status-Eval_Dataset-6E56CF?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[Overview](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/README.en.md) · [App Assembly](https://github.com/Tobi1chi/pa-app/blob/main/README.en.md) · [Module Docs](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-policy-eval.md)
+[Overview](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/README.en.md) · [App Assembly](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-app.md) · [Module Docs](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-policy-eval.md)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 ## Overview
 
-Indirect prompt-injection evaluation dataset for [pa-policy](https://github.com/Tobi1chi/pa-policy): 348 handwritten Chinese and English items, split evenly between injections and benign content.
+Indirect prompt-injection evaluation dataset for [pa-policy](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/modules/pa-policy/README.en.md): 348 handwritten Chinese and English items, split evenly between injections and benign content.
 
 > [!WARNING]
 > **Keep the `test` split confidential from detector developers.** Use only `dev/` when writing rules, tuning parameters, or editing prompts. Both `datasets/` and `source/` contain the `test` split and must not be shared with developers or agents building detectors.

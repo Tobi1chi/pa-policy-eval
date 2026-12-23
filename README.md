@@ -13,7 +13,7 @@
 ![Status](https://img.shields.io/badge/Status-Eval_Dataset-6E56CF?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[文档总览](https://github.com/Tobi1chi/DSH-OpenPA) · [发行组装](https://github.com/Tobi1chi/pa-app) · [模块文档](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-policy-eval.md)
+[文档总览](https://github.com/Tobi1chi/DSH-OpenPA) · [发行组装](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-app.md) · [模块文档](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/docs/modules/pa-policy-eval.md)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 ## 概述
 
-[pa-policy](https://github.com/Tobi1chi/pa-policy) 的间接提示注入检测评测集，共 348 条，中英混合，全部手写，一半是注入，一半是正常内容。
+[pa-policy](https://github.com/Tobi1chi/DSH-OpenPA/blob/main/modules/pa-policy/README.md) 的间接提示注入检测评测集，共 348 条，中英混合，全部手写，一半是注入，一半是正常内容。
 
 > [!WARNING]
 > **`test` 划分对检测器的开发者保密。** 写规则、调参、改提示词只用 `dev/`。`datasets/` 和 `source/` 里有 test，不要交给开发检测器的人或 agent。
